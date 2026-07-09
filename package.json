@@ -1,0 +1,20 @@
+{
+  "name": "crestline",
+  "version": "1.0.0",
+  "description": "Crestline — a publishable React component library",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @crestline/ui",
+    "dev": "npm run dev -w @crestline/ui",
+    "storybook": "npm run storybook -w @crestline/storybook",
+    "build-storybook": "npm run build-storybook -w @crestline/storybook"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

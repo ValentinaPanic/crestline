@@ -1,0 +1,140 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-family: var(--font-sans);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-text);
+  line-height: var(--leading-tight);
+}
+
+.required {
+  color: var(--tf-accent, var(--color-danger-text));
+}
+
+/* ---- wrapper: carries border/background + focus ring (consumes --tf-* vars) ---- */
+.wrapper {
+  display: flex;
+  align-items: center;
+  background-color: var(--tf-bg);
+  border: 1px solid var(--tf-border);
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--duration-fast) var(--ease-default),
+    border-color var(--duration-fast) var(--ease-default),
+    box-shadow var(--duration-fast) var(--ease-default);
+}
+
+.wrapper:hover:not(:has(:disabled)) {
+  border-color: var(--tf-border-hover);
+}
+
+.wrapper:focus-within {
+  border-color: var(--tf-border-focus);
+  box-shadow: var(--tf-ring);
+}
+
+.wrapper:has(:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---- the input itself is transparent; the wrapper does the styling ---- */
+.input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-text);
+  font: inherit;
+  line-height: var(--leading-normal);
+}
+
+.input::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+/* ---- helper / message text ---- */
+.helper {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+  color: var(--tf-accent, var(--color-text-muted));
+}
+
+/* ---- variants ---- */
+.outline {
+  background-color: var(--color-bg);
+}
+
+.filled {
+  --tf-bg: var(--color-bg-subtle);
+  border-color: transparent;
+}
+.filled:focus-within {
+  background-color: var(--color-bg);
+}
+
+.flushed {
+  --tf-bg: transparent;
+  border-width: 0 0 1px 0;
+  border-radius: 0;
+}
+.flushed:focus-within {
+  /* underline-only fields use a thicker bottom border rather than a full ring */
+  box-shadow: inset 0 -1px 0 0 var(--tf-border-focus);
+}
+
+/* ---- states (set the --tf-* color vars the variants consume) ---- */
+.stateDefault {
+  --tf-border: var(--color-border);
+  --tf-border-hover: var(--color-border-strong);
+  --tf-border-focus: var(--color-border-focus);
+  --tf-ring: var(--focus-ring);
+}
+.stateError {
+  --tf-border: var(--color-danger);
+  --tf-border-hover: var(--color-danger);
+  --tf-border-focus: var(--color-danger);
+  --tf-ring: 0 0 0 3px color-mix(in srgb, var(--color-danger) 30%, transparent);
+  /* Mode-flipping so helper text passes contrast on light AND dark bg. */
+  --tf-accent: var(--color-danger-text);
+}
+.stateSuccess {
+  --tf-border: var(--color-success);
+  --tf-border-hover: var(--color-success);
+  --tf-border-focus: var(--color-success);
+  --tf-ring: 0 0 0 3px color-mix(in srgb, var(--color-success) 30%, transparent);
+  /* Mode-flipping so helper text passes contrast on light AND dark bg. */
+  --tf-accent: var(--color-success-text);
+}
+
+/* ---- sizes ---- */
+.sm .input {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-sm);
+}
+.md .input {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-base);
+}
+.lg .input {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-lg);
+}
+
+/* flushed removes horizontal padding so the underline aligns with content */
+.flushed .input {
+  padding-left: 0;
+  padding-right: 0;
+}

@@ -1,0 +1,76 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+  /* --spinner-size drives every variant; set per size below. */
+}
+
+.sm { --spinner-size: 16px; }
+.md { --spinner-size: 24px; }
+.lg { --spinner-size: 32px; }
+
+/* ------------------------------------------------------------
+   Ring variant
+   ------------------------------------------------------------ */
+.ring {
+  box-sizing: border-box;
+  display: block;
+  width: var(--spinner-size);
+  height: var(--spinner-size);
+  border: max(2px, calc(var(--spinner-size) / 8)) solid currentColor;
+  border-top-color: transparent;
+  border-radius: var(--radius-full);
+  opacity: 0.9;
+  animation: spinner-rotate var(--duration-slow) linear infinite;
+}
+
+@keyframes spinner-rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* ------------------------------------------------------------
+   Dots variant
+   ------------------------------------------------------------ */
+.dots {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spinner-size) / 6);
+}
+
+.dot {
+  width: calc(var(--spinner-size) / 4);
+  height: calc(var(--spinner-size) / 4);
+  background: currentColor;
+  border-radius: var(--radius-full);
+  animation: spinner-pulse 1.2s var(--ease-default) infinite;
+}
+
+.dot:nth-child(2) { animation-delay: 0.15s; }
+.dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes spinner-pulse {
+  0%, 80%, 100% { opacity: 0.25; transform: scale(0.75); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+/* ------------------------------------------------------------
+   Reduced motion — hold a legible static state.
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .ring { animation-duration: 2.4s; }
+  .dot { animation: none; opacity: 0.6; }
+}
+
+/* Visually hidden, still read by screen readers. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

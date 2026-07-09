@@ -1,0 +1,148 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-tight);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-default),
+    color var(--duration-fast) var(--ease-default),
+    border-color var(--duration-fast) var(--ease-default);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Loading keeps full opacity but signals progress; overrides :disabled. */
+.button.loading {
+  opacity: 1;
+  cursor: progress;
+}
+
+.rounded {
+  border-radius: var(--radius-full);
+}
+
+/* ---- variants (consume the --btn-* vars set by the color classes) ---- */
+.solid {
+  background-color: var(--btn-bg);
+  color: var(--btn-on);
+}
+.solid:hover:not(:disabled) {
+  background-color: var(--btn-bg-hover);
+}
+.solid:active:not(:disabled) {
+  background-color: var(--btn-bg-active);
+}
+
+.outline {
+  background-color: transparent;
+  color: var(--btn-accent);
+  border-color: var(--btn-bg);
+}
+.outline:hover:not(:disabled) {
+  background-color: var(--btn-subtle);
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--btn-accent);
+}
+.ghost:hover:not(:disabled) {
+  background-color: var(--btn-subtle);
+}
+
+/* ---- colors ---- */
+.colorPrimary {
+  --btn-bg: var(--color-primary);
+  --btn-bg-hover: var(--color-primary-hover);
+  --btn-bg-active: var(--color-primary-active);
+  --btn-on: var(--color-text-on-primary);
+  --btn-accent: var(--color-primary-text);
+  --btn-subtle: var(--color-primary-subtle);
+}
+.colorNeutral {
+  --btn-bg: var(--color-slate-600);
+  --btn-bg-hover: var(--color-slate-700);
+  --btn-bg-active: var(--color-slate-800);
+  --btn-on: #ffffff;
+  --btn-accent: var(--color-text);
+  --btn-subtle: var(--color-bg-subtle);
+}
+.colorSuccess {
+  --btn-bg: var(--color-success);
+  --btn-bg-hover: color-mix(in srgb, var(--color-success) 88%, #000);
+  --btn-bg-active: var(--color-success-strong);
+  /* Dark text: white on #10B981 is only 2.54:1 (fails AA); slate-900 is 7.04:1. */
+  --btn-on: var(--color-slate-900);
+  --btn-accent: var(--color-success-strong);
+  --btn-subtle: var(--color-success-subtle);
+}
+.colorWarning {
+  --btn-bg: var(--color-warning);
+  --btn-bg-hover: color-mix(in srgb, var(--color-warning) 88%, #000);
+  --btn-bg-active: var(--color-warning-strong);
+  --btn-on: var(--color-slate-900);
+  --btn-accent: var(--color-warning-strong);
+  --btn-subtle: var(--color-warning-subtle);
+}
+.colorDanger {
+  /* Darkened fill: white on bare #EF4444 is 3.76:1 (fails AA); this is ~5.3:1. */
+  --btn-bg: color-mix(in srgb, var(--color-danger) 82%, #000);
+  --btn-bg-hover: color-mix(in srgb, var(--color-danger) 70%, #000);
+  --btn-bg-active: var(--color-danger-strong);
+  --btn-on: #ffffff;
+  --btn-accent: var(--color-danger-strong);
+  --btn-subtle: var(--color-danger-subtle);
+}
+.colorInfo {
+  /* Darkened fill: white on bare #3B82F6 is 3.68:1 (fails AA); this is ~5.2:1. */
+  --btn-bg: color-mix(in srgb, var(--color-info) 82%, #000);
+  --btn-bg-hover: color-mix(in srgb, var(--color-info) 70%, #000);
+  --btn-bg-active: var(--color-info-strong);
+  --btn-on: #ffffff;
+  --btn-accent: var(--color-info-strong);
+  --btn-subtle: var(--color-info-subtle);
+}
+
+/* ---- sizes ---- */
+.sm {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+.md {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-base);
+}
+.lg {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--text-lg);
+}
+
+/* ---- spinner ---- */
+.spinner {
+  width: 1em;
+  height: 1em;
+  border-radius: var(--radius-full);
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: crestline-button-spin var(--duration-slow) linear infinite;
+}
+
+@keyframes crestline-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
