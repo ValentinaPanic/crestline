@@ -1,8 +1,28 @@
 {
   "name": "@crestline/ui",
-  "version": "0.0.0",
-  "description": "Crestline UI — a publishable React component library",
+  "version": "0.1.0",
+  "description": "Crestline UI — a small, modern, themeable React component library styled with CSS Modules and design tokens.",
   "license": "MIT",
+  "author": "Valentina Panic",
+  "homepage": "https://github.com/ValentinaPanic/crestline#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ValentinaPanic/crestline.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/ValentinaPanic/crestline/issues"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "component-library",
+    "ui",
+    "design-system",
+    "css-modules",
+    "design-tokens",
+    "react-19"
+  ],
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -24,7 +44,8 @@
   },
   "scripts": {
     "build": "tsup",
-    "dev": "tsup --watch"
+    "dev": "tsup --watch",
+    "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
     "react": ">=18",
