@@ -1,0 +1,46 @@
+name: Publish @crestline/ui
+
+# Runs whenever you publish a GitHub Release. Creating a release for a
+# tag like "v0.1.0" is what kicks this off.
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read      # read the repo to build it
+      id-token: write     # REQUIRED for npm provenance (OIDC signing)
+
+    steps:
+      # 1. Pull your code into the runner.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Install Node, and point npm at the public registry so the
+      #    NODE_AUTH_TOKEN below is used for authentication.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+
+      # 3. Install exactly what package-lock.json pins (reproducible).
+      - name: Install dependencies
+        run: npm ci
+
+      # 4. Build the library (tsup → ESM + CJS + types + CSS).
+      #    prepublishOnly would build too, but doing it here surfaces
+      #    build failures as their own clear step.
+      - name: Build
+        run: npm run build
+
+      # 5. Publish with a signed provenance statement. Provenance proves
+      #    on npm that this exact tarball was built from this repo by this
+      #    workflow — the supply-chain trust signal Socket rewards.
+      - name: Publish to npm
+        run: npm publish -w @crestline/ui --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
