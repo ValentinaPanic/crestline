@@ -1,6 +1,6 @@
 {
   "name": "@crestline/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Crestline UI — a small, modern, themeable React component library styled with CSS Modules and design tokens.",
   "license": "MIT",
   "author": "Valentina Panic",
