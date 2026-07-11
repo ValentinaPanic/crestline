@@ -2,7 +2,7 @@
 // Components are re-exported from ./components, hooks from ./hooks.
 
 export { Button } from './components/Button/Button'
-export type { ButtonProps, ButtonVariant, ButtonSize } from './components/Button/Button'
+export type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize } from './components/Button/Button'
 
 export { TextField } from './components/TextField/TextField'
 export type {

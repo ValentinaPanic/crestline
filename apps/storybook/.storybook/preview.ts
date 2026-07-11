@@ -52,6 +52,13 @@ const preview: Preview = {
         date: /Date$/,
       },
     },
+    // Introduction is the first leaf in the sidebar, so it's the default
+    // landing view when the Storybook opens at its root URL.
+    options: {
+      storySort: {
+        order: ['Introduction', 'Components', '*'],
+      },
+    },
   },
 }
 

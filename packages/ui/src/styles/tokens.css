@@ -84,7 +84,7 @@
   /* Text */
   --color-text:             var(--color-slate-900);
   --color-text-muted:       var(--color-slate-500);
-  --color-text-placeholder: var(--color-slate-400);
+  --color-text-placeholder: var(--color-slate-500); /* slate-400 was 2.56:1 on white (fails AA); slate-500 is 4.76:1 */
   --color-text-disabled:    var(--color-slate-300);
   --color-text-on-primary:  #FFFFFF;
 
@@ -195,7 +195,7 @@
     /* Text */
     --color-text:             var(--color-slate-50);
     --color-text-muted:       var(--color-slate-400);
-    --color-text-placeholder: var(--color-slate-600);
+    --color-text-placeholder: var(--color-slate-500); /* slate-400 was 2.56:1 on white (fails AA); slate-500 is 4.76:1 */ /* slate-600 was 2.56:1 on dark bg (fails AA); slate-400 is 7.57:1 */
     --color-text-disabled:    var(--color-slate-700);
     --color-text-on-primary:  #FFFFFF;
 
@@ -239,7 +239,7 @@
 
   --color-text:             var(--color-slate-50);
   --color-text-muted:       var(--color-slate-400);
-  --color-text-placeholder: var(--color-slate-600);
+  --color-text-placeholder: var(--color-slate-400); /* slate-600 was 2.56:1 on dark bg (fails AA); slate-400 is 7.57:1 */
   --color-text-disabled:    var(--color-slate-700);
   --color-text-on-primary:  #FFFFFF;
 
@@ -272,7 +272,7 @@
 
   --color-text:             var(--color-slate-900);
   --color-text-muted:       var(--color-slate-500);
-  --color-text-placeholder: var(--color-slate-400);
+  --color-text-placeholder: var(--color-slate-500); /* slate-400 was 2.56:1 on white (fails AA); slate-500 is 4.76:1 */
   --color-text-disabled:    var(--color-slate-300);
   --color-text-on-primary:  #FFFFFF;
 

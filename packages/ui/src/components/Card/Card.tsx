@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, KeyboardEvent } from 'react'
 import styles from './Card.module.css'
 
 export type CardVariant = 'elevated' | 'outlined' | 'filled'
@@ -22,6 +22,8 @@ export function Card({
   className,
   children,
   tabIndex,
+  role,
+  onKeyDown,
   ref,
   ...props
 }: CardProps) {
@@ -34,13 +36,29 @@ export function Card({
     .filter(Boolean)
     .join(' ')
 
+  // An interactive card is a button: expose the role, make it focusable, and
+  // activate on Enter/Space so keyboard users get the same behaviour as click.
+  // The target guard keeps a keypress inside a nested control from bubbling up
+  // and firing the card. All three are overridable via props.
+  const interactiveProps = isInteractive
+    ? {
+        role: role ?? 'button',
+        tabIndex: tabIndex ?? 0,
+        onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => {
+          if (
+            (event.key === 'Enter' || event.key === ' ') &&
+            event.target === event.currentTarget
+          ) {
+            event.preventDefault()
+            event.currentTarget.click()
+          }
+          onKeyDown?.(event)
+        },
+      }
+    : { role, tabIndex, onKeyDown }
+
   return (
-    <div
-      ref={ref}
-      className={classes}
-      tabIndex={isInteractive ? (tabIndex ?? 0) : tabIndex}
-      {...props}
-    >
+    <div ref={ref} className={classes} {...interactiveProps} {...props}>
       {children}
     </div>
   )
