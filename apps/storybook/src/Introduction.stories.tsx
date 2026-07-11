@@ -1,3 +1,6 @@
+// This file lives in apps/storybook (not the ui package, which is configured
+// for the automatic JSX runtime), so React must be in scope for the JSX below.
+import React from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '../../../packages/ui/src/components/Button/Button'
 import { Badge } from '../../../packages/ui/src/components/Badge/Badge'
